@@ -21,6 +21,7 @@ News
 
 <div style="max-height: 220px; overflow-y: auto; padding-right: 8px;">
 <ul>
+ <li> Sep 2026: Three papers are accepted by NeurIPS 2026. </li>
 <li>June 2026: Invited talk at Nanhang University.
   [<a href="/images/talk.png" target="_blank">poster</a>]
 </li>
