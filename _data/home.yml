@@ -1,0 +1,82 @@
+news:
+  - month: "2026-09"
+    date: Sep 2026
+    text: "Three papers accepted at **NeurIPS 2026**."
+  - month: "2026-06"
+    date: Jun 2026
+    text: "Gave an invited talk at Nanhang University. [Talk poster](/images/talk.png)"
+  - month: "2026-04"
+    date: Apr 2026
+    text: "Received an **IEEE SPS Certified Chapter Student Travel Grant** for ICASSP 2026."
+  - month: "2026-01"
+    date: Jan 2026
+    text: "Began a research visit at the University of Oxford, running through July."
+  - month: "2026-01"
+    date: Jan 2026
+    text: "One paper accepted by IEEE TPAMI."
+  - month: "2026-01"
+    date: Jan 2026
+    text: "Our paper on graph distribution-valued signals was accepted at ICASSP 2026 in Spain."
+  - month: "2025-09"
+    date: Sep 2025
+    text: "One paper accepted at APSIPA 2025 in Singapore."
+  - month: "2025-08"
+    date: Aug 2025
+    text: "Invited to visit the University of Oxford. Thanks to [Prof. Xiaowen Dong](https://web.media.mit.edu/~xdong/)."
+  - month: "2025-07"
+    date: Jul 2025
+    text: "One paper accepted at ECAI 2025."
+  - month: "2025-06"
+    date: Jun 2025
+    text: "One paper accepted by IEEE TSIPN."
+  - month: "2025-01"
+    date: Jan 2025
+    text: "One paper accepted at ICLR 2025."
+  - month: "2025-01"
+    date: Jan 2025
+    text: "Our work on wavelet scattering networks was accepted by IEEE TGRS."
+  - month: "2024-12"
+    date: Dec 2024
+    text: "One paper accepted at ICASSP 2025 in India."
+  - month: "2024-12"
+    date: Dec 2024
+    text: "One paper accepted at AAAI 2025."
+  - month: "2024-07"
+    date: Jul 2024
+    text: "One paper selected for a spotlight presentation at NeurIPS."
+
+papers:
+  - venue: ICASSP
+    year: 2026
+    title: "Graph Distribution-Valued Signals: A Wasserstein Space Perspective"
+    authors: "**Yanan Zhao**, Feng Ji, Xingchao Jian, and Wee Peng Tay"
+    note: "A framework for processing graph signals whose values are probability distributions."
+    url: https://cmsworkshops.com/ICASSP2026/view_paper.php?PaperNum=4639
+  - venue: ICLR
+    image: /assets/images/feature-centroids.webp
+    alt: "Diagram of class centroids and feature simplexes from Figure 2 of the paper"
+    year: 2025
+    title: "Rethinking Graph Neural Networks from a Geometric Perspective of Node Features"
+    authors: "Feng Ji and **Yanan Zhao** (equal contribution), Kai Zhao, Hanyang Meng, Jielong Yang, and Wee Peng Tay"
+    note: "The geometry of class centroids helps explain what happens to node features during graph aggregation."
+    url: https://proceedings.iclr.cc/paper_files/paper/2025/hash/9709b85c06f72243cc2ea335c0110a94-Abstract-Conference.html
+    code: https://github.com/YananZhao0630/M-AE-M-AEN
+  - venue: IEEE TCI
+    image: /images/P2.png
+    alt: "Unrolled architecture for image deconvolution"
+    year: 2024
+    title: "Deep, Convergent, Unrolled Half-Quadratic Splitting for Image Deconvolution"
+    authors: "**Yanan Zhao**, Yuelong Li, Haichuan Zhang, Vishal Monga, and Yonina C. Eldar"
+    note: "An unrolled network for restoring blurred images with convergence guarantees."
+    url: https://ieeexplore.ieee.org/document/10478818
+
+education:
+  - period: Current
+    title: PhD student
+    institution: Nanyang Technological University, Singapore
+  - period: 2018–2020
+    title: M.E. in Information and Communication Engineering
+    institution: Harbin Institute of Technology, China
+  - period: 2014–2018
+    title: B.E. in Communication Engineering
+    institution: Harbin Institute of Technology, China
