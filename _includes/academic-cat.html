@@ -1,0 +1,62 @@
+<!-- Scroll illustration from the academic homepage template by Jingyang Dai. -->
+<div class="cat" aria-hidden="true">
+  <div class="cat-flip">
+    <svg viewBox="0 0 100 70" width="100%" role="presentation">
+      <defs>
+        <filter id="cat-fur" x="-10%" y="-10%" width="120%" height="120%">
+          <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" seed="4" result="noise" />
+          <feDisplacementMap in="SourceGraphic" in2="noise" scale="2.6" xChannelSelector="R" yChannelSelector="G" />
+        </filter>
+        <clipPath id="cat-body-clip">
+          <ellipse cx="48" cy="42" rx="28" ry="17" />
+        </clipPath>
+        <clipPath id="cat-head-clip">
+          <circle cx="72" cy="34" r="18" />
+        </clipPath>
+      </defs>
+      <ellipse cx="50" cy="64.500" rx="34" ry="3.500" fill="rgba(0,0,0,0.3)" />
+      <g class="cat-bob">
+        <g filter="url(#cat-fur)" stroke="#b9a58f" stroke-opacity="0.55" stroke-width="1">
+          <rect class="leg leg-a" x="25" y="49" width="10" height="15" rx="5" fill="#fffaf0" />
+          <rect class="leg leg-b" x="36" y="49" width="10" height="15" rx="5" fill="#fffaf0" />
+          <path class="cat-tail" d="M22 46 C6 48 4 26 14 18" fill="none" stroke="#f0a050" stroke-width="10" stroke-linecap="round" stroke-opacity="1" />
+          <path class="cat-tail" d="M22 46 C6 48 4 26 14 18" pathLength="100" stroke-dasharray="0 84 16" fill="none" stroke="#fffaf0" stroke-width="10.500" stroke-linecap="round" stroke-opacity="1" />
+          <ellipse cx="48" cy="42" rx="28" ry="17" fill="#fffaf0" />
+          <g clip-path="url(#cat-body-clip)" stroke="none">
+            <ellipse cx="44" cy="30" rx="17" ry="11" fill="#f0a050" />
+            <ellipse cx="26" cy="47" rx="10" ry="13" fill="#3a3340" />
+            <ellipse cx="58" cy="54" rx="6" ry="4" fill="#f0a050" />
+          </g>
+          <rect class="leg leg-b" x="56" y="49" width="10" height="15" rx="5" fill="#fffaf0" />
+          <rect class="leg leg-a" x="67" y="49" width="10" height="15" rx="5" fill="#fffaf0" />
+          <path d="M58 24 60 6 75 18Z" fill="#f0a050" stroke="#f0a050" stroke-width="3" stroke-linejoin="round" stroke-opacity="1" />
+          <path d="M70 18 84 6 89 26Z" fill="#3a3340" stroke="#3a3340" stroke-width="3" stroke-linejoin="round" stroke-opacity="1" />
+          <path d="M62 19 62.500 12 68 17Z" fill="#f7b3b3" stroke="#f7b3b3" stroke-width="1.500" stroke-linejoin="round" stroke-opacity="1" />
+          <path d="M77 17 83 12 84.500 21Z" fill="#f7b3b3" stroke="#f7b3b3" stroke-width="1.500" stroke-linejoin="round" stroke-opacity="1" />
+          <path d="M54 34 49 33 52.500 37 48 39 53 40Z" fill="#fffaf0" />
+          <path d="M90 34 95 33 91.500 37 96 39 91 40Z" fill="#fffaf0" />
+          <circle cx="72" cy="34" r="18" fill="#fffaf0" />
+          <g clip-path="url(#cat-head-clip)" stroke="none">
+            <path d="M52 14 69 14 66 30 56 36 50 30Z" fill="#f0a050" />
+            <path d="M76 14 94 14 94 36 84 30Z" fill="#3a3340" />
+          </g>
+        </g>
+        <g class="cat-eyes">
+          <ellipse cx="65" cy="36" rx="3" ry="3.600" fill="#2a2430" />
+          <ellipse cx="80" cy="36" rx="3" ry="3.600" fill="#2a2430" />
+          <circle cx="64" cy="34.600" r="1.200" fill="#fff" />
+          <circle cx="79" cy="34.600" r="1.200" fill="#fff" />
+          <circle cx="66.200" cy="37.600" r="0.600" fill="#fff" />
+          <circle cx="81.200" cy="37.600" r="0.600" fill="#fff" />
+        </g>
+        <ellipse cx="60" cy="42.500" rx="3.600" ry="2.200" fill="#f7a8a8" opacity="0.6" />
+        <ellipse cx="85" cy="42.500" rx="3.600" ry="2.200" fill="#f7a8a8" opacity="0.6" />
+        <path d="M71 40.500h3l-1.500 1.800Z" fill="#f08a9a" stroke="#f08a9a" stroke-width="0.800" stroke-linejoin="round" />
+        <path d="M72.500 42.300q-2.200 3-4.800 0.300M72.500 42.300q2.200 3 4.800 0.300" fill="none" stroke="#7a5a52" stroke-width="1" stroke-linecap="round" />
+        <g stroke="#7a5a52" stroke-opacity="0.45" stroke-width="0.7" stroke-linecap="round">
+          <path d="M57 40 49 38.500M57 42 50 43M88 40 96 38.500M88 42 95 43" />
+        </g>
+      </g>
+    </svg>
+  </div>
+</div>

@@ -1,66 +1,99 @@
 ---
 layout: academic
 ---
-<section class="hero" aria-labelledby="name">
-  <div class="wrap hero-inner">
+<header class="hero" aria-labelledby="name">
+  <canvas class="net-canvas" aria-hidden="true"></canvas>
+  <div class="shell hero-grid">
     <div class="intro">
-      <p class="affiliation"><span aria-hidden="true"></span>Nanyang Technological University</p>
-      <h1 id="name">Yanan <span>Zhao</span></h1>
-      <p class="role">PhD student in signal processing<br class="wide-break"> and machine learning.</p>
-      <p class="focus">I study how the structure of signals and graphs can help us build more interpretable neural networks.</p>
-      <div class="actions">
-        <a class="button primary" href="#selected">Selected publications</a>
-        <a class="button" href="{{ site.author.googlescholar | escape }}">Google Scholar</a>
+      <p class="status mono">PhD student · NTU Singapore</p>
+      <h1 id="name">Yanan Zhao</h1>
+      <p class="tagline">Understanding neural networks through <em>signals and graphs</em>.</p>
+      <p class="role">Nanyang Technological University, Singapore</p>
+      <ul class="chips" aria-label="Research interests">
+        <li class="chip">Graph signal processing</li>
+        <li class="chip">Interpretable learning</li>
+        <li class="chip">Computational imaging</li>
+      </ul>
+      <div class="cta">
+        <a class="btn primary" href="#publications">Read my papers</a>
+        <a class="btn" href="{{ site.author.googlescholar | escape }}">Google Scholar</a>
+        <a class="btn" href="https://github.com/{{ site.author.github }}">GitHub</a>
+        <a class="btn" href="mailto:{{ site.author.email }}">Email</a>
       </div>
     </div>
-    <div class="portrait-stage">
-      <canvas class="wave-field" aria-hidden="true"></canvas>
+    <div class="portrait-wrap">
       <figure class="portrait">
         <img src="{{ '/assets/images/yanan-portrait.webp' | relative_url }}" width="600" height="900" alt="Illustrated portrait of Yanan Zhao" fetchpriority="high">
-        <figcaption>Go Big or Go Home!</figcaption>
+        <figcaption class="portrait-tag mono">Go Big or Go Home!</figcaption>
       </figure>
     </div>
   </div>
-</section>
+</header>
 
-<div class="wrap">
-  <div class="overview">
-    <section id="about" class="about" aria-labelledby="about-title">
-      <h2 class="heading" id="about-title">About me</h2>
-      {{ content }}
-      <div class="text-links"><a href="{{ '/research/' | relative_url }}">Research projects</a><a href="{{ '/cv/' | relative_url }}">Curriculum vitae</a></div>
-    </section>
-    <section id="news" class="news" aria-labelledby="news-title">
-      <h2 class="heading" id="news-title">Recent news</h2>
-      {% assign items = site.data.home.news %}
-      <ul class="timeline">
-        {% for item in items limit:3 %}{% include home-news-item.html %}{% endfor %}
-      </ul>
-      {% if items.size > 3 %}
-      <details class="older"><summary>Earlier news</summary><ul class="timeline">
-        {% for item in items offset:3 %}{% include home-news-item.html %}{% endfor %}
-      </ul></details>
-      {% endif %}
-    </section>
-  </div>
+<div class="shell">
+  <section id="about" class="section" aria-labelledby="about-title">
+    <h2 class="section-head" id="about-title">About</h2>
+    <div class="about">{{ content }}</div>
+    <div class="links"><a class="pill" href="{{ '/research/' | relative_url }}">Research projects</a><a class="pill" href="{{ '/cv/' | relative_url }}">Curriculum vitae</a></div>
+  </section>
 
-  <section id="selected" class="pub-section" aria-labelledby="papers-title">
-    <div class="section-top"><h2 class="heading" id="papers-title">Selected publications</h2><a href="{{ '/publications/' | relative_url }}">All publications</a></div>
-    <div class="paper-list">
+  <section id="news" class="section" aria-labelledby="news-title">
+    <h2 class="section-head" id="news-title">News</h2>
+    {% assign items = site.data.home.news %}
+    <ul class="timeline">
+      {% for item in items limit:3 %}{% include home-news-item.html %}{% endfor %}
+    </ul>
+    {% if items.size > 3 %}
+    <details class="older"><summary>Earlier news</summary><ul class="timeline">
+      {% for item in items offset:3 %}{% include home-news-item.html %}{% endfor %}
+    </ul></details>
+    {% endif %}
+  </section>
+
+  <section id="publications" class="section" aria-labelledby="papers-title">
+    <h2 class="section-head" id="papers-title"><span id="selected">Selected publications</span></h2>
+    <div class="pubs">
       {% for paper in site.data.home.papers %}
-      <article class="paper">
-        <div class="paper-meta"><span>{{ paper.venue }}</span><time>{{ paper.year }}</time></div>
-        <div><h3><a href="{{ paper.url | escape }}">{{ paper.title | escape }}</a></h3>
+      <article class="pub{% unless paper.image %} no-img{% endunless %}">
+        {% if paper.image %}<div class="pub-thumb"><img src="{{ paper.image | relative_url }}" alt="{{ paper.alt | escape }}" loading="lazy"></div>{% endif %}
+        <div class="pub-body">
+          <div class="pub-top"><span class="badge mono">{{ paper.venue }}</span><time class="mono">{{ paper.year }}</time></div>
+          <h3><a href="{{ paper.url | escape }}">{{ paper.title | escape }}</a></h3>
           <p class="authors">{{ paper.authors | markdownify | remove: '<p>' | remove: '</p>' | strip }}</p>
-          <p class="paper-note">{{ paper.note }}</p>
-          <div class="text-links"><a href="{{ paper.url | escape }}" aria-label="Read {{ paper.title | escape }}">Paper</a>{% if paper.code %}<a href="{{ paper.code }}" aria-label="Code for {{ paper.title | escape }}">Code</a>{% endif %}</div>
+          <p class="venue">{{ paper.note }}</p>
+          <div class="links"><a class="pill" href="{{ paper.url | escape }}" aria-label="Read {{ paper.title | escape }}">Paper</a>{% if paper.code %}<a class="pill" href="{{ paper.code }}" aria-label="Code for {{ paper.title | escape }}">Code</a>{% endif %}</div>
         </div>
       </article>
       {% endfor %}
     </div>
+    <a class="btn" href="{{ '/publications/' | relative_url }}">All publications</a>
   </section>
-  <section id="contact" class="contact" aria-labelledby="contact-title">
-    <div><h2 class="heading" id="contact-title">Contact</h2><a class="email" href="mailto:{{ site.author.email }}">{{ site.author.email }}</a></div>
-    <div class="text-links"><a href="https://github.com/{{ site.author.github }}">GitHub</a><a href="{{ site.author.orcid }}">ORCID</a><a href="{{ site.author.researchgate }}">ResearchGate</a></div>
+
+  <section id="education" class="section" aria-labelledby="education-title">
+    <h2 class="section-head" id="education-title">Education</h2>
+    <div class="duo">
+      {% for degree in site.data.home.education %}
+      <article class="card">
+        <p class="mono">{{ degree.period }}</p>
+        <h3>{{ degree.title }}</h3>
+        <p>{{ degree.institution }}</p>
+      </article>
+      {% endfor %}
+    </div>
+  </section>
+
+  <section id="contact" class="section" aria-labelledby="contact-title">
+    <h2 class="section-head" id="contact-title">Contact</h2>
+    <div class="card">
+      <p>Nanyang Technological University, Singapore</p>
+      <div class="contact-list">
+        <a href="mailto:{{ site.author.email }}">{{ site.author.email }}</a>
+        <a href="{{ site.author.googlescholar | escape }}">Google Scholar</a>
+        <a href="https://github.com/{{ site.author.github }}">GitHub</a>
+        <a href="{{ site.author.orcid }}">ORCID</a>
+        <a href="{{ site.author.researchgate }}">ResearchGate</a>
+      </div>
+    </div>
   </section>
 </div>
+{% include academic-cat.html %}

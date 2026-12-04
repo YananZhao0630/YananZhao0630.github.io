@@ -53,6 +53,8 @@ papers:
     note: "A framework for processing graph signals whose values are probability distributions."
     url: https://cmsworkshops.com/ICASSP2026/view_paper.php?PaperNum=4639
   - venue: ICLR
+    image: /assets/images/feature-centroids.webp
+    alt: "Diagram of class centroids and feature simplexes from Figure 2 of the paper"
     year: 2025
     title: "Rethinking Graph Neural Networks from a Geometric Perspective of Node Features"
     authors: "Feng Ji and **Yanan Zhao** (equal contribution), Kai Zhao, Hanyang Meng, Jielong Yang, and Wee Peng Tay"
@@ -60,8 +62,21 @@ papers:
     url: https://proceedings.iclr.cc/paper_files/paper/2025/hash/9709b85c06f72243cc2ea335c0110a94-Abstract-Conference.html
     code: https://github.com/YananZhao0630/M-AE-M-AEN
   - venue: IEEE TCI
+    image: /images/P2.png
+    alt: "Unrolled architecture for image deconvolution"
     year: 2024
     title: "Deep, Convergent, Unrolled Half-Quadratic Splitting for Image Deconvolution"
     authors: "**Yanan Zhao**, Yuelong Li, Haichuan Zhang, Vishal Monga, and Yonina C. Eldar"
     note: "An unrolled network for restoring blurred images with convergence guarantees."
     url: https://ieeexplore.ieee.org/document/10478818
+
+education:
+  - period: Current
+    title: PhD student
+    institution: Nanyang Technological University, Singapore
+  - period: 2018–2020
+    title: M.E. in Information and Communication Engineering
+    institution: Harbin Institute of Technology, China
+  - period: 2014–2018
+    title: B.E. in Communication Engineering
+    institution: Harbin Institute of Technology, China

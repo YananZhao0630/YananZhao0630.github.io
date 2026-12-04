@@ -1,70 +1,118 @@
-// Render a static family of sampled waveforms behind the portrait.
-const wave = document.querySelector('.wave-field');
-function drawWaves() {
-  if (!wave) return;
-  const context = wave.getContext('2d');
-  const { width, height } = wave.getBoundingClientRect();
-  if (!context || !width || !height) return;
-  const scale = Math.min(window.devicePixelRatio || 1, 2);
-  wave.width = Math.round(width * scale);
-  wave.height = Math.round(height * scale);
-  context.scale(scale * width / 650, scale * height / 350);
-  const color = getComputedStyle(wave).color;
-  const gradient = context.createLinearGradient(0, 0, 650, 0);
-  gradient.addColorStop(0, 'transparent');
-  gradient.addColorStop(.22, color);
-  gradient.addColorStop(.78, color);
-  gradient.addColorStop(1, 'transparent');
-  context.strokeStyle = gradient;
-  context.lineWidth = .9;
-  context.globalAlpha = .49;
-  for (let line = 0; line < 30; line += 1) {
-    const depth = line / 29;
-    context.beginPath();
-    for (let x = 0; x <= 650; x += 2) {
-      const t = x / 650;
-      const envelope = Math.sin(Math.PI * t) ** .65;
-      const y = 172 + (depth - .5) * 72 + envelope * (
-        65 * Math.sin(2.7 * Math.PI * t + 1.75 * depth) +
-        25 * Math.cos(5.5 * Math.PI * t - 2.3 * depth));
-      if (x === 0) context.moveTo(x, y);
-      else context.lineTo(x, y);
-    }
-    context.stroke();
-  }
+const themeButton = document.querySelector('#theme-toggle');
+const menuButton = document.querySelector('.menu-button');
+const navigation = document.querySelector('#nav-links');
+const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
+
+function updateThemeLabel() {
+  const dark = document.documentElement.dataset.theme === 'dark';
+  themeButton.setAttribute('aria-label', dark ? 'Switch to mint theme' : 'Switch to dark theme');
 }
 
-const themeButton = document.querySelector('#theme-toggle');
-function updateThemeLabel() {
-  const light = document.documentElement.dataset.theme === 'light';
-  themeButton.setAttribute('aria-label', light ? 'Switch to dark theme' : 'Switch to light theme');
-}
 themeButton.hidden = false;
 updateThemeLabel();
 themeButton.addEventListener('click', () => {
-  const next = document.documentElement.dataset.theme === 'light' ? 'dark' : 'light';
+  const next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
   document.documentElement.dataset.theme = next;
-  try { localStorage.setItem('yanan-theme', next); } catch (error) { /* Keep the session choice. */ }
+  try { localStorage.setItem('yanan-theme', next); } catch (error) { /* The current page still switches. */ }
   updateThemeLabel();
-  drawWaves();
+  if (network) network.redraw();
 });
 
-const menu = document.querySelector('.menu-button');
-const navigation = document.querySelector('#nav-links');
-menu.hidden = false;
-menu.addEventListener('click', () => {
-  menu.setAttribute('aria-expanded', String(menu.getAttribute('aria-expanded') === 'false'));
+menuButton.hidden = false;
+menuButton.addEventListener('click', () => {
+  menuButton.setAttribute('aria-expanded', String(menuButton.getAttribute('aria-expanded') === 'false'));
 });
-navigation.addEventListener('click', () => menu.setAttribute('aria-expanded', 'false'));
+navigation.addEventListener('click', () => menuButton.setAttribute('aria-expanded', 'false'));
 document.addEventListener('keydown', event => {
-  if (event.key === 'Escape' && menu.getAttribute('aria-expanded') === 'true') {
-    menu.setAttribute('aria-expanded', 'false');
-    menu.focus();
+  if (event.key === 'Escape' && menuButton.getAttribute('aria-expanded') === 'true') {
+    menuButton.setAttribute('aria-expanded', 'false');
+    menuButton.focus();
   }
 });
 
-if (wave) {
-  drawWaves();
-  if ('ResizeObserver' in window) new ResizeObserver(drawWaves).observe(wave);
-  else window.addEventListener('resize', drawWaves);
+// A sparse graph drifts across the hero. Draw just one frame for reduced motion.
+function startNetwork(canvas) {
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return null;
+  const points = Array.from({ length: 68 }, () => ({
+    x: Math.random(), y: Math.random(), phase: Math.random() * Math.PI * 2
+  }));
+  let width, height, visible = true, frame = 0, color;
+  function draw(time) {
+    ctx.clearRect(0, 0, width, height);
+    ctx.fillStyle = ctx.strokeStyle = color;
+    const phase = motion.matches ? 0 : time / 14000;
+    const count = Math.min(points.length, Math.max(18, Math.round(width * height / 14500)));
+    const at = points.slice(0, count).map(p => ({
+      x: p.x * width + 12 * Math.cos(phase + p.phase),
+      y: p.y * height + 10 * Math.sin(phase + p.phase)
+    }));
+    at.forEach((a, i) => {
+      for (let j = 0; j < i; j++) {
+        const b = at[j];
+        const distance = Math.hypot(a.x - b.x, a.y - b.y);
+        if (distance >= 136) continue;
+        ctx.globalAlpha = .28 * (1 - distance / 136);
+        ctx.beginPath(); ctx.moveTo(a.x, a.y); ctx.lineTo(b.x, b.y); ctx.stroke();
+      }
+      ctx.globalAlpha = .39;
+      ctx.beginPath(); ctx.arc(a.x, a.y, 2, 0, Math.PI * 2); ctx.fill();
+    });
+  }
+  function loop(time) {
+    draw(time);
+    frame = requestAnimationFrame(loop);
+  }
+  function redraw() {
+    cancelAnimationFrame(frame);
+    color = getComputedStyle(canvas).color;
+    draw(performance.now());
+    if (!motion.matches && visible && !document.hidden) frame = requestAnimationFrame(loop);
+  }
+  function resize() {
+    const bounds = canvas.getBoundingClientRect();
+    width = bounds.width;
+    height = bounds.height;
+    const scale = Math.min(2, window.devicePixelRatio || 1);
+    canvas.width = Math.round(width * scale);
+    canvas.height = Math.round(height * scale);
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
+    redraw();
+  }
+  resize();
+  if ('ResizeObserver' in window) new ResizeObserver(resize).observe(canvas);
+  else window.addEventListener('resize', resize);
+  if ('IntersectionObserver' in window) {
+    new IntersectionObserver(([entry]) => {
+      visible = entry.isIntersecting;
+      redraw();
+    }).observe(canvas);
+  }
+  motion.addEventListener('change', redraw);
+  document.addEventListener('visibilitychange', redraw);
+  return { redraw };
+}
+const canvas = document.querySelector('.net-canvas');
+const network = canvas ? startNetwork(canvas) : null;
+
+const cat = document.querySelector('.cat');
+if (cat) {
+  let previous = window.scrollY, timer;
+  function placeCat() {
+    if (motion.matches) return;
+    const range = document.documentElement.scrollHeight - window.innerHeight;
+    const fraction = range > 0 ? Math.max(0, Math.min(1, window.scrollY / range)) : 0;
+    const track = Math.max(0, window.innerWidth - cat.offsetWidth - 32);
+    cat.style.setProperty('--x', (16 + fraction * track) + 'px');
+    if (window.scrollY === previous) return;
+    cat.classList.toggle('flip', window.scrollY < previous);
+    previous = window.scrollY;
+    cat.classList.add('running');
+    clearTimeout(timer);
+    timer = setTimeout(() => cat.classList.remove('running'), 180);
+  }
+  placeCat();
+  window.addEventListener('scroll', placeCat, { passive: true });
+  window.addEventListener('resize', placeCat);
+  motion.addEventListener('change', placeCat);
 }
